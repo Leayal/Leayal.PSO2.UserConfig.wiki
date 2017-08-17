@@ -39,6 +39,7 @@ string GetFrameKeep()
         "SEGA", "PHANTASYSTARONLINE2", "user.pso2")))
     {
         // Get the value
+        // The value will be `null` if the property name can not be found.
         return config_editor["Ini"].Values["FrameKeep"];
     }
 }
