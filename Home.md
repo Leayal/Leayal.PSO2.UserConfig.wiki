@@ -86,4 +86,3 @@ string GoDeeeep()
 ```
 
 ### For more detail. You can look at [The example file](https://github.com/Leayal/Leayal.PSO2.UserConfig/blob/master/PSO2UserConfigurationExample.cs).
-# Happy coding. Cheers~!
