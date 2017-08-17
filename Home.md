@@ -33,12 +33,11 @@ Ini = {
 ```csharp
 string GetFrameKeep()
 {
-    using (var config_editor = new PSO2UserConfiguration())
+    // Read the config file
+    using (var config_editor = PSO2UserConfiguration.FromFile(System.IO.Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+        "SEGA", "PHANTASYSTARONLINE2", "user.pso2")))
     {
-        // Read the config file
-        config_editor.ReadFromFile(System.IO.Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-            "SEGA", "PHANTASYSTARONLINE2", "user.pso2"));
         // Get the value
         return config_editor["Ini"].Values["FrameKeep"];
     }
@@ -51,10 +50,10 @@ void SetFrameKeep(int framekeepnumber)
     string config_path = System.IO.Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
         "SEGA", "PHANTASYSTARONLINE2", "user.pso2");
-    using (var config_editor = new PSO2UserConfiguration())
+
+    // Read the config file
+    using (var config_editor = PSO2UserConfiguration.FromFile(config_path))
     {
-        // Read the config file
-        config_editor.ReadFromFile(config_path);
         // Set the value
         config_editor["Ini"].Values["FrameKeep"] = framekeepnumber.ToString();
         // Save the changes
@@ -70,10 +69,10 @@ string GoDeeeep()
         Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
         "SEGA", "PHANTASYSTARONLINE2", "user.pso2"),
         result = string.Empty;
-    using (var config_editor = new PSO2UserConfiguration())
+    
+    // Read the config file
+    using (var config_editor = PSO2UserConfiguration.FromFile(config_path))
     {
-        // Read the config file
-        config_editor.ReadFromFile(config_path);
         // Set the value
         config_editor["Ini"]["Config"]["Simple"].Values["DrawLevel"] = "5";
         // Get the value
